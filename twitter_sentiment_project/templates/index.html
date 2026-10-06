@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twitter Sentiment Analysis</title>
+<link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="36" height="36"><span>SentimentLens</span></div>
+    <span class="pill">Sentiment140 · TF-IDF + ML</span>
+  </nav>
+
+  <section class="hero">
+    <h1>Understand what people feel<br><span class="grad">in every tweet</span></h1>
+    <p>Type or paste a tweet and the trained model tells you if it is positive or negative, with a confidence score.</p>
+    <div class="predict card">
+      <textarea id="text" rows="3" maxlength="400" placeholder="e.g. I absolutely love this new phone, battery lasts forever!"></textarea>
+      <div class="actions">
+        <div class="chips" id="examples"></div>
+        <button id="go">Analyze</button>
+      </div>
+      <div id="result" class="result" hidden></div>
+    </div>
+  </section>
+
+  <div class="banner" id="banner" hidden></div>
+  <div class="grid kpis" id="kpis"></div>
+  <div class="grid row">
+    <div class="card"><h2>Model comparison (F1)</h2><div id="models"></div></div>
+    <div class="card"><h2>Class distribution</h2><div id="donut" class="center"></div><div id="legend" class="chips center"></div></div>
+    <div class="card"><h2>Confusion matrix</h2><div id="cm"></div></div>
+  </div>
+  <div class="grid row">
+    <div class="card"><h2>Top positive words</h2><div id="pos"></div></div>
+    <div class="card"><h2>Top negative words</h2><div id="neg"></div></div>
+  </div>
+  <div class="card"><h2>Per-class metrics (best model)</h2><div class="scroll"><table id="rep"></table></div></div>
+  <footer>Built with Python, scikit-learn and Flask</footer>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
